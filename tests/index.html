@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chess Coach tests</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 16px; color: #0e2b2e; background: #fff }
+h2 { font-size: 18px; margin: 28px 0 4px }
+pre { white-space: pre-wrap; background: #eef4f3; padding: 12px; margin: 0; border-radius: 6px }
+</style>
+<h1>Chess Coach tests</h1>
+<p>Each test plays or checks chess on its own and takes up to a minute. Add <code>?seed=5</code> to the address to play different games.</p>
+<script>
+// Each test runs in its own background worker, so they all run at once and the page stays responsive.
+const root = new URL('..', location).href;
+const seed = parseInt(new URLSearchParams(location.search).get('seed')) || 71;
+const worker = `
+  const read = path => { const r = new XMLHttpRequest(); r.open('GET', '${root}' + path, false); r.send(); return r.responseText; };
+  const print = text => postMessage(String(text));
+  var SEED = ${seed};
+  onmessage = e => { try { importScripts('${root}tests/common.js', '${root}tests/' + e.data + '.js'); } catch (err) { print('CRASHED ' + err); } };
+`;
+const code = URL.createObjectURL(new Blob([worker], { type: 'text/javascript' }));
+
+for (const name of ['rules', 'lessons', 'trades', 'suggestions', 'questions', 'any_position', 'thinking_time', 'coach_messages', 'opponent_messages', 'typed_questions', 'judging']) {
+  const title = document.createElement('h2'), out = document.createElement('pre');
+  title.textContent = name.replace('_', ' ');
+  out.textContent = 'Running…';
+  document.body.append(title, out);
+  const w = new Worker(code);
+  let text = '';
+  w.onmessage = e => { text += e.data + '\n'; out.textContent = text; };
+  w.onerror = e => { out.textContent = text + 'CRASHED ' + e.message; };
+  w.postMessage(name);
+}
+</script>

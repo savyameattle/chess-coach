@@ -1,0 +1,46 @@
+<title>Chess Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*STYLE*/
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs-in"></defs></svg>
+<div id="tip" role="tooltip" hidden></div>
+<header class="topbar">
+  <div class="brand"><span>Chess Coach</span></div>
+  <nav class="nav" aria-label="Sections"><button data-v="play">Play</button><button data-v="learn">Learn</button><button data-v="progress">Progress</button></nav>
+  <div class="end"><button class="icb" id="bSet" title="Settings: board, pieces, sound, light or dark" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.500"/><circle cx="8" cy="16" r="2.500"/></svg></button></div>
+</header>
+<main>
+<section id="v-start" hidden></section>
+<section id="v-play" class="view" hidden>
+  <div class="stage" id="stage">
+    <div class="s-board"><div id="board"></div><button class="evalbar" id="evalbar" hidden><i></i><b></b></button><div id="toast" role="status" hidden></div></div>
+    <div class="abv" id="rOpp"></div>
+    <div class="blw" id="rMe"></div>
+    <div class="rt">
+      <button id="tUndo" title="Undo your last move"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></svg><span>Undo</span></button>
+      <button id="tMoves" title="See the list of moves"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg><span>Moves</span></button>
+      <button id="tDraw" aria-pressed="false" title="Plan ahead by putting arrows on the board. The right mouse button does this any time"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19L18 6M10 6h8v8"/></svg><span>Arrows</span></button>
+      <button id="tHelp" data-sheet="help"></button>
+      <button id="tQuit"></button>
+      <button id="tMenu" data-sheet="menu" title="Time limit, opponent, board, new game"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+    </div>
+    <section class="coach" id="coach" aria-live="polite" aria-label="Coach"></section>
+    <section class="mvs" aria-label="Moves"><header><h3>Moves</h3><button class="icb" id="mPrev" aria-label="Previous move" title="Previous move (left arrow key)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icb" id="mNext" aria-label="Next move" title="Next move (right arrow key)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="lk" id="mBack">Back to the coach</button></header><div class="mlist" id="moveList"></div></section>
+  </div>
+</section>
+<section id="v-learn" class="view" hidden></section>
+<section id="v-lesson" class="view" hidden></section>
+<section id="v-progress" class="view" hidden></section>
+<section id="v-game" class="view" hidden></section>
+</main>
+<div class="modal" id="modal" hidden></div>
+
+<script id="engine-source">
+/*ENGINE*/
+</script>
+<script>
+/*APP*/
+</script>

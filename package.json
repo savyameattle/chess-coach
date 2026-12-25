@@ -1,0 +1,19 @@
+{
+  "name": "chess-coach",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 src/build.py",
+    "test": "sh tests/run.sh",
+    "lint": "eslint .",
+    "format": "prettier --write src tests",
+    "format:check": "prettier --check src tests"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3"
+  }
+}

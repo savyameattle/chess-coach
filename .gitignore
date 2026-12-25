@@ -1,0 +1,14 @@
+# Private notes and old attempts, kept only on this computer
+old_versions/
+look_options/
+
+# Never share passwords or keys. The app doesn't need any, but just in case.
+.env
+.env.*
+
+# The linter and formatter, which npm downloads
+node_modules/
+
+# Clutter from the computer
+.DS_Store
+__pycache__/

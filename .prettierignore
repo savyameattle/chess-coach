@@ -1,0 +1,6 @@
+# Pages and notes are laid out by hand
+*.html
+*.md
+
+# Made by src/make_pieces.py
+src/app/pieces.js
